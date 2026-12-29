@@ -1,0 +1,9 @@
+{% macro token() %}<input type="hidden" name="token" value="{{ session.token }}">{% endmacro %}
+{% macro advice(st, target) %}
+{% if st.percent is none %}No classes marked yet.
+{% elif st.need is none %}100% can no longer be reached.
+{% elif not st.ok %}Attend the next {{ st.need }} class{{ 'es' if st.need != 1 }} to reach {{ target }}%.
+{% elif st.safe %}You can miss {{ st.safe }} class{{ 'es' if st.safe != 1 }} and stay at {{ target }}% or above.
+{% else %}You can't miss the next class.{% endif %}
+{% endmacro %}
+{% macro bar(st, target) %}<div class="bar {{ 'low' if not st.ok }}"><i style="width:{{ st.percent or 0 }}%"></i><b style="left:{{ target }}%"></b></div>{% endmacro %}

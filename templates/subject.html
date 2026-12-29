@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block body %}
+<p><a href="{{ url_for('dashboard') }}" style="display:inline-block;padding:.6rem 0">← All subjects</a></p>
+<h2>{{ s.name }}: {{ '–' if st.percent is none else st.percent ~ '%' }}</h2>
+{{ m.bar(st, s.target) }}
+<p>{{ attended }} of {{ records|length }} attended. {{ m.advice(st, s.target) }}</p>
+{% if count > 1 %}<h2>Trend</h2>
+<svg viewBox="-2 -2 304 104" role="img" aria-label="Attendance percentage over time">
+<line x1="0" x2="300" y1="{{ 100 - s.target }}" y2="{{ 100 - s.target }}" class="goal"/><polyline points="{{ line }}"/></svg>
+<p>Blue: your percentage after each class. Red dashes: target.</p>{% endif %}
+<h2>What if?</h2>
+<form><label>Classes I attend <input type="number" name="attend" min="0" max="500" value="{{ yes }}"></label>
+<label>Classes I miss <input type="number" name="miss" min="0" max="500" value="{{ no }}"></label><button>Calculate</button></form>
+{% if what %}<p class="msg">You would be at {{ what.percent }}%, {{ 'on or above' if what.ok else 'below' }} your target.</p>{% endif %}
+<h2>Timetable</h2>
+<form method="post" action="{{ url_for('timetable', sid=s.id) }}">{{ m.token() }}
+<p>Lectures on each day (0 for none)</p>
+{% for n in names %}<label>{{ n }}<input type="number" name="d{{ loop.index0 }}" min="0" max="8" value="{{ days.get(loop.index0, 0) }}" style="width:4.5rem"></label>{% endfor %}
+<button>Save timetable</button></form>
+<h2>Mark a class</h2>
+<form method="post" action="{{ url_for('mark', sid=s.id) }}">{{ m.token() }}<input type="hidden" name="back" value="subject">
+  <label>Date <input type="date" name="day" value="{{ today }}" max="{{ today }}" required></label>
+  <button name="status" value="present">Present</button>
+  <button name="status" value="absent" class="alt">Absent</button>
+</form>
+<h2>History</h2>
+<table>
+{% for r in records %}
+<tr><td>{{ r.day }}</td><td>{{ 'Present' if r.present else 'Absent' }}</td><td>
+<form method="post" action="{{ url_for('delete_record', rid=r.id) }}" data-confirm="Delete this class record?">{{ m.token() }}<button class="alt">Delete</button></form></td></tr>
+{% else %}<tr><td>No classes marked yet.</td></tr>
+{% endfor %}
+</table>
+<h2>Edit subject</h2>
+<form method="post">{{ m.token() }}
+  <label>Name <input name="name" maxlength="60" value="{{ s.name }}" required></label>
+  <label>Target % <input name="target" type="number" min="1" max="100" value="{{ s.target }}" required></label>
+  <button>Save changes</button>
+</form>
+<form method="post" action="{{ url_for('delete', sid=s.id) }}" data-confirm="Delete this subject and all its records?">{{ m.token() }}<button class="alt">Delete subject</button></form>
+{% endblock %}

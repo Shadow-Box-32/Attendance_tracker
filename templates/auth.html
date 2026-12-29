@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ title }}</h2>
+<form method="post"><input type="hidden" name="token" value="{{ session.token }}">
+<label>Username <input name="username" minlength="3" maxlength="30" autocomplete="username" required></label>
+<label>Password <input type="password" name="password" minlength="8" maxlength="128" autocomplete="{{ 'new-password' if title == 'Sign up' else 'current-password' }}" required></label>
+<button>{{ title }}</button></form>
+<p>{% if title == 'Sign up' %}Have an account? <a href="{{ url_for('login') }}">Log in</a>
+{% else %}New here? <a href="{{ url_for('signup') }}">Sign up</a>{% endif %}</p>
+{% endblock %}
