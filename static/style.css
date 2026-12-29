@@ -1,4 +1,4 @@
-:root{--paper:#f3f6fb;--ink:#17233f;--blue:#2848a8;--red:#b3362c;--line:#c5d0e6}
+:root{--paper:#f3f6fb;--ink:#17233f;--blue:#0f766e;--red:#b3362c;--line:#c5d0e6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
 main{max-width:44rem;margin:auto;padding:1.5rem 1rem 3rem}
